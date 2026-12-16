@@ -1,0 +1,17 @@
+<h1>Текущие остатки</h1>
+<table border="1">
+  <tr><th>Точка</th><th>Продукт</th><th>Остаток</th><th>Когда считали</th></tr>
+  {% for row in rows %}
+    <tr>
+      <td>{{ row.location }}</td>
+      <td>{{ row.product }}</td>
+      {% if row.last %}
+        <td>{{ row.last.quantity }} {{ row.product.stock_unit }}</td>
+        <td>{{ row.last.counted_at }}</td>
+      {% else %}
+        <td>нет данных</td>
+        <td>-</td>
+      {% endif %}
+    </tr>
+  {% endfor %}
+</table>
