@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Products list page</title>
 </head>
 <body>
     <h1> Продукты </h1>
     <ul>
         {% for product in products %}
-         <li>{{ product.name }}, {{ stock_count. }}, {{ purchase_unit.product }}</li>
+         <li> Название продукта: {{ product.name }}, Еденица учета: {{ product.stock_unit }}, Еденица закупа: {{ product.purchase_unit }}</li>
         {% endfor %}
     </ul>
 </body>
