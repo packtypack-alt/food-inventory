@@ -1,22 +1,35 @@
+<nav>
+  <a href="{% url 'product_list' %}">Продукты</a> |
+  <a href="{% url 'stock_count_create' %}">Ввод остатков</a> |
+  <a href="{% url 'stock_overview' %}">Текущие остатки</a>
+</nav>
+<hr>
+
 <h1>Текущие остатки</h1>
 <table border="1">
-  <tr><th>Точка</th><th>Продукт</th><th>Остаток</th><th>Когда считали</th><th>Статус</th></tr>
+  <tr>
+    <th>Точка</th>
+    <th>Продукт</th>
+    <th>Остаток</th>
+    <th>Когда считали</th>
+    <th>Статус</th>
+  </tr>
   {% for row in rows %}
-    <tr>
-      <td>{{ row.location }}</td>
-      <td>{{ row.product }}</td>
-      {% if row.last %}
-        <td>{{ row.last.quantity }} {{ row.product.stock_unit }}</td>
-        <td>{{ row.last.counted_at }}</td>
-      {% else %}
-        <td>нет данных</td>
-        <td>-</td>
-      {% endif %}
-      {% if row.low %}
-      <td>Заканчивается</td>
-      {% else %}
-      <td>Ok</td>
-      {% endif %}
-    </tr>
+  <tr>
+    <td>{{ row.location }}</td>
+    <td>{{ row.product }}</td>
+    {% if row.last %}
+    <td>{{ row.last.quantity }} {{ row.product.stock_unit }}</td>
+    <td>{{ row.last.counted_at }}</td>
+    {% else %}
+    <td>нет данных</td>
+    <td>-</td>
+    {% endif %}
+    {% if row.low %}
+    <td>Заканчивается</td>
+    {% else %}
+    <td>Ok</td>
+    {% endif %}
+  </tr>
   {% endfor %}
 </table>

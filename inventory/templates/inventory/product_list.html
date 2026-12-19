@@ -1,16 +1,14 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Products list page</title>
-</head>
-<body>
-    <h1> Продукты </h1>
-    <ul>
-        {% for product in products %}
-         <li> Название продукта: {{ product.name }}, Еденица учета: {{ product.stock_unit }}, Еденица закупа: {{ product.purchase_unit }}</li>
-        {% endfor %}
-    </ul>
-</body>
-</html>
+<nav>
+    <a href="{% url 'product_list' %}">Продукты</a> |
+    <a href="{% url 'stock_count_create' %}">Ввод остатков</a> |
+    <a href="{% url 'stock_overview' %}">Текущие остатки</a>
+</nav>
+<hr>
+
+<h1> Продукты </h1>
+<ul>
+    {% for product in products %}
+    <li> Название продукта: {{ product.name }}, Еденица учета: {{ product.stock_unit }}, Еденица закупа: {{
+        product.purchase_unit }}</li>
+    {% endfor %}
+</ul>
