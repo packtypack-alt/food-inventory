@@ -5,6 +5,7 @@ class Product(models.Model):
     stock_unit = models.CharField(max_length=100)
     purchase_unit = models.CharField(max_length=100)
     units_per_pack = models.IntegerField()
+    min_quantity = models.DecimalField(max_digits=9, decimal_places=3, default=0)
 
     def __str__(self):
         return self.name

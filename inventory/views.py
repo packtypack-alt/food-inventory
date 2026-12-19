@@ -28,5 +28,9 @@ def stock_overview(request):
     for location in Location.objects.all():
         for product in Product.objects.all():
             last = StockCount.objects.filter(product=product, location=location).order_by('-counted_at').first()
-            rows.append({'location': location, 'product': product, 'last': last})
-    return render(request, 'inventory/stock_overview.html', {'rows': rows}) 
+            if last is None:
+                low = False
+            else:
+                low = last.quantity < product.min_quantity
+            rows.append({'location': location, 'product': product, 'last': last, 'low': low})
+    return render(request, 'inventory/stock_overview.html', {'rows': rows})     

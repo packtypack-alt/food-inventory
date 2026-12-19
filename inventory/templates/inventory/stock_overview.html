@@ -1,6 +1,6 @@
 <h1>Текущие остатки</h1>
 <table border="1">
-  <tr><th>Точка</th><th>Продукт</th><th>Остаток</th><th>Когда считали</th></tr>
+  <tr><th>Точка</th><th>Продукт</th><th>Остаток</th><th>Когда считали</th><th>Статус</th></tr>
   {% for row in rows %}
     <tr>
       <td>{{ row.location }}</td>
@@ -11,6 +11,11 @@
       {% else %}
         <td>нет данных</td>
         <td>-</td>
+      {% endif %}
+      {% if row.low %}
+      <td>Заканчивается</td>
+      {% else %}
+      <td>Ok</td>
       {% endif %}
     </tr>
   {% endfor %}
