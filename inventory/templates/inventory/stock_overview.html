@@ -1,41 +1,28 @@
-<nav>
-  {% if user.is_authenticated %}
-  <form method="post" action="{% url 'logout' %}" style="display:inline">
-    {% csrf_token %}
-    <button type="submit">Выйти</button>
-  </form>
-  {% endif %}
-  <a href="{% url 'product_list' %}">Продукты</a> |
-  <a href="{% url 'stock_count_create' %}">Ввод остатков</a> |
-  <a href="{% url 'stock_overview' %}">Текущие остатки</a>
-</nav>
-<hr>
+{% extends 'inventory/base.html' %}
 
+{% block title %}Текущие остатки{% endblock %}
+
+{% block content %}
 <h1>Текущие остатки</h1>
-<table border="1">
-  <tr>
-    <th>Точка</th>
-    <th>Продукт</th>
-    <th>Остаток</th>
-    <th>Когда считали</th>
-    <th>Статус</th>
-  </tr>
+<table>
+  <tr><th>Точка</th><th>Продукт</th><th>Остаток</th><th>Когда считали</th><th>Статус</th></tr>
   {% for row in rows %}
-  <tr>
-    <td>{{ row.location }}</td>
-    <td>{{ row.product }}</td>
-    {% if row.last %}
-    <td>{{ row.last.quantity }} {{ row.product.stock_unit }}</td>
-    <td>{{ row.last.counted_at }}</td>
-    {% else %}
-    <td>нет данных</td>
-    <td>-</td>
-    {% endif %}
-    {% if row.low %}
-    <td>Заканчивается</td>
-    {% else %}
-    <td>Ok</td>
-    {% endif %}
-  </tr>
+    <tr class="{% if row.low %}low{% endif %}">
+      <td>{{ row.location }}</td>
+      <td>{{ row.product }}</td>
+      {% if row.last %}
+        <td>{{ row.last.quantity }} {{ row.product.stock_unit }}</td>
+        <td>{{ row.last.counted_at }}</td>
+        <td>
+          {% if row.low %}<span class="status-low">ЗАКАНЧИВАЕТСЯ</span>
+          {% else %}<span class="status-ok">ок</span>{% endif %}
+        </td>
+      {% else %}
+        <td>нет данных</td>
+        <td>-</td>
+        <td>-</td>
+      {% endif %}
+    </tr>
   {% endfor %}
 </table>
+{% endblock %}
