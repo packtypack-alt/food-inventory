@@ -2,16 +2,18 @@ from django.shortcuts import render, redirect
 from django.http import HttpResponse
 from .models import Product, Location, StockCount
 from .forms import StockCountForm
+from django.contrib.auth.decorators import login_required
 
+@login_required
 def product_list(request):
     products = Product.objects.all()
     return render(request, 'inventory/product_list.html', {'products': products})
 
-
+@login_required
 def test_views (request):
     return HttpResponse('Inventory is working')
 
-
+@login_required
 def stock_count_create(request):
     if request.method == 'POST':
         form = StockCountForm(request.POST)
@@ -22,7 +24,7 @@ def stock_count_create(request):
         form = StockCountForm()
     return render(request, 'inventory/stock_count_form.html', {'form': form})
 
-
+@login_required
 def stock_overview(request):
     rows = []
     for location in Location.objects.all():

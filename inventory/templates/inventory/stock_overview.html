@@ -1,4 +1,10 @@
 <nav>
+  {% if user.is_authenticated %}
+  <form method="post" action="{% url 'logout' %}" style="display:inline">
+    {% csrf_token %}
+    <button type="submit">Выйти</button>
+  </form>
+  {% endif %}
   <a href="{% url 'product_list' %}">Продукты</a> |
   <a href="{% url 'stock_count_create' %}">Ввод остатков</a> |
   <a href="{% url 'stock_overview' %}">Текущие остатки</a>
