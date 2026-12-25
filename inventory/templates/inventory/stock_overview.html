@@ -4,25 +4,33 @@
 
 {% block content %}
 <h1>Текущие остатки</h1>
-<table>
-  <tr><th>Точка</th><th>Продукт</th><th>Остаток</th><th>Когда считали</th><th>Статус</th></tr>
-  {% for row in rows %}
+<div class="table-wrap">
+  <table>
+    <tr>
+      <th>Точка</th>
+      <th>Продукт</th>
+      <th>Остаток</th>
+      <th>Когда</th>
+      <th>Статус</th>
+    </tr>
+    {% for row in rows %}
     <tr class="{% if row.low %}low{% endif %}">
       <td>{{ row.location }}</td>
       <td>{{ row.product }}</td>
       {% if row.last %}
-        <td>{{ row.last.quantity }} {{ row.product.stock_unit }}</td>
-        <td>{{ row.last.counted_at }}</td>
-        <td>
-          {% if row.low %}<span class="status-low">ЗАКАНЧИВАЕТСЯ</span>
-          {% else %}<span class="status-ok">ок</span>{% endif %}
-        </td>
+      <td>{{ row.last.quantity|floatformat:"-3" }} {{ row.product.stock_unit }}</td>
+      <td>{{ row.last.counted_at|date:"d.m H:i" }}</td>
+      <td>
+        {% if row.low %}<span class="status-low">Закупить</span>
+        {% else %}<span class="status-ok">ок</span>{% endif %}
+      </td>
       {% else %}
-        <td>нет данных</td>
-        <td>-</td>
-        <td>-</td>
+      <td>нет данных</td>
+      <td>-</td>
+      <td>-</td>
       {% endif %}
     </tr>
-  {% endfor %}
-</table>
+    {% endfor %}
+  </table>
+</div>
 {% endblock %}

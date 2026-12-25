@@ -1,12 +1,21 @@
 {% extends 'inventory/base.html' %}
 
+{% block title %}Продукты{% endblock %}
 
 {% block content %}
-<h1> Продукты </h1>
-<ul>
-    {% for product in products %}
-    <li> Название продукта: {{ product.name }}, Еденица учета: {{ product.stock_unit }}, Еденица закупа: {{
-        product.purchase_unit }}</li>
-    {% endfor %}
-</ul>
+<h1>Продукты</h1>
+<table>
+  <tr>
+    <th>Название</th><th>Считаем в</th><th>Закупаем</th><th>В упаковке</th><th>Минимум</th>
+  </tr>
+  {% for product in products %}
+    <tr>
+      <td>{{ product.name }}</td>
+      <td>{{ product.stock_unit }}</td>
+      <td>{{ product.purchase_unit }}</td>
+      <td>{{ product.units_per_pack }}</td>
+      <td>{{ product.min_quantity }}</td>
+    </tr>
+  {% endfor %}
+</table>
 {% endblock %}
